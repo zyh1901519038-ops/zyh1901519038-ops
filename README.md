@@ -1,35 +1,41 @@
 # 周仪弘 / Zhou Yihong
 
-2027 届 · 武昌首义学院 · 计算机科学与技术
-方向：**嵌入式 Linux**（驱动 / 板级）· **AI 应用**（Agent / RAG / 本地部署）
+2027 届 · 武昌首义学院 · 计算机科学与技术（专业前 30%）
+方向：**AI 应用全栈**（Agent · Hybrid RAG · Text-to-SQL · Eval）· **嵌入式 Linux**（驱动 · RK3568 板级）
+
+> **6 个开源仓库 · 542 项单元测试 · 全部带 GitHub Actions CI 绿标 · 3 个 AI 全栈项目均已部署公网可免登录直接体验**
 
 ---
 
-## 系统与底层
+## AI 应用全栈（公网在线可体验）
 
-**[linux-chardev-driver](https://github.com/zyh1901519038-ops/linux-chardev-driver)** — Linux 字符设备驱动（C）
-设备号申请、`cdev` 注册、`class_create` 自动建节点；`file_operations` 全套（open/read/write/ioctl/poll）；内核环形缓冲区 + mutex；`wait_queue` 阻塞读与非阻塞分支。多进程并发测试 + 一键脚本。
+| 项目 | 核心架构与量化实测 | 在线演示 | CI |
+|---|---|---|---|
+| **[coding-agent-eval](https://github.com/zyh1901519038-ops/coding-agent-eval)**<br>生产级 Coding Agent 与 Trace/Eval 评测平台 | Python / FastAPI / SQLite WAL / Docker；Windows & POSIX 四层原生沙箱、标准 stdio MCP + AST Server、原子分组上下文优化与 Diff 回滚；**30 题 Eval（281 项测试）**，DeepSeek 实测 100% 通过下 **Token -20.6%、P95 -36.3%、成本 -20.8%** | [![Live Demo](https://img.shields.io/badge/Live_Demo-Online-46E3B7?logo=render&logoColor=white)](https://coding-agent-eval.onrender.com) | [![CI](https://github.com/zyh1901519038-ops/coding-agent-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/zyh1901519038-ops/coding-agent-eval/actions) |
+| **[rag-knowledge-qa](https://github.com/zyh1901519038-ops/rag-knowledge-qa)**<br>企业级 Hybrid RAG 知识库与检索调试台 | FastAPI + React 18/TS + SQLite WAL + Docker；PDF/MD/代码结构化切分预览、BM25 + 向量 + RRF + Rerank 四阶段检索、POST SSE 引用高亮与域外拒答、检索链路可视化调试面板；**24 题 Eval（74 项测试）**，**Top-5 召回率 69.4% → 100%、MRR 0.55 → 0.97、P95 15.6ms** | [![Live Demo](https://img.shields.io/badge/Live_Demo-Online-46E3B7?logo=render&logoColor=white)](https://rag-knowledge-qa-nzvw.onrender.com) | [![CI](https://github.com/zyh1901519038-ops/rag-knowledge-qa/actions/workflows/ci.yml/badge.svg)](https://github.com/zyh1901519038-ops/rag-knowledge-qa/actions) |
+| **[chatbi-sql-workbench](https://github.com/zyh1901519038-ops/chatbi-sql-workbench)**<br>企业级 Text-to-SQL 智能数据分析工作台 | FastAPI + React 18/TS + `sqlglot` + SQLite + Docker；内置 8 表 10,496 行电商/SaaS 业务库、Schema 剪枝（**Token -51.5%**）、`sqlglot` AST 只读安全护栏（100% 拦恶意注入）、报错 Self-Correction 自动修复与原生 SVG 图表；**25 题 Spider 风格 Eval（143 项测试）**，**EX 准确率 84% → 100%** | [![Live Demo](https://img.shields.io/badge/Live_Demo-Online-46E3B7?logo=render&logoColor=white)](https://chatbi-sql-workbench.onrender.com) | [![CI](https://github.com/zyh1901519038-ops/chatbi-sql-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/zyh1901519038-ops/chatbi-sql-workbench/actions) |
 
-**[modbus-toolkit](https://github.com/zyh1901519038-ops/modbus-toolkit)** — Modbus RTU / TCP 协议栈（Python）
-两种封帧（CRC16 + MBAP），PDU 层复用，5 个功能码与异常响应；TCP 从站模拟器 + 命令行主站。**23 个单元测试，3 个起真实 socket 联调。**
+<sub>注：免费托管实例休眠后首次打开约需 30 秒唤醒，打开后免登录、免填 API Key 即可直接交互体验。</sub>
 
-**[firmware-analyzer](https://github.com/zyh1901519038-ops/firmware-analyzer)** — 固件镜像分析（Python）
-20 种文件系统/压缩流签名扫描（按首字节建索引，单次遍历）；分块香农熵判断压缩或加密；ext 超级块定位（0x400，magic 在 0x438）；硬编码凭据检测。**21 个单元测试 + 自带固件合成器。**
+---
 
-## AI 应用
+## 系统底层与嵌入式 Linux
 
-**[mini-coding-agent](https://github.com/zyh1901519038-ops/mini-coding-agent)** — 大模型工具调用 Agent（Python）
-「模型选工具 → 执行 → 结果回填」循环；路径沙箱、命令白名单、上下文压缩、异常回喂；trace 落盘。**10 个单元测试覆盖注入与逃逸。**
-
-**[rag-knowledge-qa](https://github.com/zyh1901519038-ops/rag-knowledge-qa)** — RAG 知识库问答（React + TypeScript / Node.js）
-分段（含重叠窗口）→ 向量检索 top-k → 上下文拼接 → SSE 流式回答 → 引用展示；相似度阈值 + 拒答策略。前后端独立完成。
+- **[linux-chardev-driver](https://github.com/zyh1901519038-ops/linux-chardev-driver)** — Linux 字符设备驱动（C） [![CI](https://github.com/zyh1901519038-ops/linux-chardev-driver/actions/workflows/ci.yml/badge.svg)](https://github.com/zyh1901519038-ops/linux-chardev-driver/actions)
+  动态设备号申请、`cdev` 注册、`class_create` 自动建节点、`file_operations` 全套（open / read / write / ioctl / poll）、内核环形缓冲区 + mutex + `wait_queue` 阻塞/非阻塞读；CI 中真实编译内核模块并运行多进程并发测试。
+- **[modbus-toolkit](https://github.com/zyh1901519038-ops/modbus-toolkit)** — Modbus RTU / TCP 协议栈（Python） [![CI](https://github.com/zyh1901519038-ops/modbus-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/zyh1901519038-ops/modbus-toolkit/actions)
+  RTU（CRC16）与 TCP（MBAP）双封帧、PDU 层复用、5 个功能码与异常响应、TCP 从站模拟器与命令行主站；**23 项单元测试**（含真实 Socket 联调与 TCP 半帧补齐）。
+- **[firmware-analyzer](https://github.com/zyh1901519038-ops/firmware-analyzer)** — 固件镜像静态分析工具（Python） [![CI](https://github.com/zyh1901519038-ops/firmware-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/zyh1901519038-ops/firmware-analyzer/actions)
+  20 种文件系统/压缩流签名扫描、分块香农熵分析判定加密段、ext 超级块定位（0x438）、UTF-16 中文串提取与硬编码凭据检测；**21 项单元测试**。
 
 ---
 
 ## 技术栈
 
-`C / C++` `Python` `Linux` `Git` `Node.js` `React / TypeScript` `大模型 API` `Prompt / Agent / RAG`
+- **AI 与多 Agent 工程**：`Orca 多 Agent 编排 (Codex / Antigravity / DeepSeek Harness)` `Agent & MCP` `Hybrid RAG (BM25 / RRF / Rerank)` `Text-to-SQL (sqlglot AST)` `Trace & Eval` `ComfyUI 量化与 LoRA`
+- **全栈与后端**：`Python` `FastAPI` `React 18` `TypeScript` `Tailwind CSS` `POST SSE` `SQLite WAL` `Docker` `GitHub Actions CI`
+- **系统与嵌入式**：`C / C++` `Linux 驱动` `Framebuffer / input` `TCP Socket` `aarch64 交叉编译` `RK3568` `STM32`
 
 ---
 
-<sub>项目均附单元测试，`git clone` 后可直接运行；CI 通过情况见各仓库的 Actions 标识。</sub>
+<sub>所有代码仓库均附自动化单测与 CI，欢迎点击上方 Live Demo 直接体验。</sub>
